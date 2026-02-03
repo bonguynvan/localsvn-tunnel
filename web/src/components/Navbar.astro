@@ -1,0 +1,14 @@
+---
+import LanguagePicker from './LanguagePicker.astro';
+const { lang } = Astro.props;
+---
+<nav style="padding: 30px 40px; display: flex; justify-content: space-between; align-items: center; position: fixed; width: 100%; top: 0; z-index: 100; box-sizing: border-box; backdrop-filter: blur(2px);">
+    <div style="display: flex; align-items: center; gap: 20px;">
+        <a href={`/${lang}/`} class="yinyang" style="width: 24px; height: 24px;"></a>
+        <LanguagePicker currentLang={lang} />
+    </div>
+    <div style="display: flex; gap: 40px;">
+        <a href={`/${lang}/docs`}>Scriptures</a>
+    </div>
+    <a href="http://localhost:3000" style="font-family: var(--font-mono); color: var(--text-primary); text-decoration: none; border: 1px solid #333; padding: 5px 15px; font-size: 0.8rem; background: var(--bg-core);">{lang === 'vi' ? 'NHẬP_MÔN' : 'ENTER'}</a>
+</nav>

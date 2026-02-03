@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Tao of LocalSVN</title>
+    <link rel="stylesheet" href="cyber.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400&family=JetBrains+Mono:wght@300&display=swap"
+        rel="stylesheet">
+    <style>
+        .layout {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        .hero {
+            height: 90vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-yinyang {
+            width: 120px;
+            height: 120px;
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+
+        .mantra {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .mantra::before,
+        .mantra::after {
+            content: "";
+            width: 30px;
+            height: 1px;
+            background: var(--border-subtle);
+            display: block;
+        }
+
+        .vertical-line {
+            width: 1px;
+            height: 100px;
+            background: linear-gradient(to bottom, transparent, #333, transparent);
+            margin: 0 auto;
+        }
+
+        .verse-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            margin: 100px 0;
+            align-items: center;
+        }
+
+        .verse-text h3 {
+            margin-bottom: 15px;
+        }
+
+        .verse-text p {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            font-family: var(--font-serif);
+            line-height: 1.8;
+        }
+
+        .big-yinyang {
+            width: 100px;
+            height: 100px;
+            animation: spin 8s linear infinite;
+        }
+
+        /* Enso Circle (CSS Art) */
+        .enso {
+            width: 200px;
+            height: 200px;
+            border: 2px solid transparent;
+            border-radius: 54% 46% 42% 58% / 58% 58% 42% 42%;
+            border-top-color: #333;
+            border-right-color: #333;
+            border-bottom-color: #333;
+            transform: rotate(-45deg);
+            margin: 0 auto;
+            opacity: 0.5;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="bg-grain"></div>
+
+    <nav
+        style="padding: 30px 40px; display: flex; justify-content: space-between; align-items: center; position: fixed; width: 100%; top: 0; z-index: 100; box-sizing: border-box;">
+        <div class="yinyang" style="width: 20px; height: 20px;"></div>
+        <div style="display: flex; gap: 40px;">
+            <a href="docs.html">Scriptures</a>
+            <a href="community.html">Sangha (Community)</a>
+        </div>
+        <a href="http://localhost:3000"
+            style="font-family: var(--font-mono); color: var(--text-primary); text-decoration: none; border: 1px solid #333; padding: 5px 15px; font-size: 0.8rem;">ENTER</a>
+    </nav>
+
+    <div class="layout">
+        <section class="hero">
+            <div class="enso"
+                style="position: absolute; top: 35%; left: 50%; transform: translate(-50%, -50%) rotate(10deg); width: 300px; height: 300px; opacity: 0.05;">
+            </div>
+
+            <div class="mantra">Wu Wei • Effortless Action</div>
+            <h1>
+                The Tao of <br>
+                <i style="color: #666">Localhost</i>
+            </h1>
+            <p
+                style="font-family: var(--font-serif); font-size: 1.3rem; color: var(--text-secondary); max-width: 500px; margin: 30px auto 50px;">
+                "To connect the inner world (Local) with the outer world (Net) without moving a muscle. This is the way
+                of the Tunnel."
+            </p>
+
+            <div style="display: flex; gap: 20px; align-items: center;">
+                <button class="btn-primary" onclick="window.location.href='docs.html'">Begin The Journey</button>
+            </div>
+
+            <div class="code-block"
+                style="margin-top: 40px; border: none; background: transparent; font-family: var(--font-serif); font-style: italic; color: #555;">
+                npm install -g localsvn
+            </div>
+        </section>
+
+        <div class="vertical-line"></div>
+
+        <section class="verse-grid">
+            <div class="verse-text">
+                <h3>Formless Form (QUIC)</h3>
+                <p>
+                    Like water, data flows through the path of least resistance.
+                    Using the QUIC protocol, we eliminate the blockage of head-of-line.
+                    Speed becomes stillness.
+                </p>
+            </div>
+            <div style="text-align: center;">
+                <div class="yinyang big-yinyang"></div>
+            </div>
+        </section>
+
+        <section class="verse-grid">
+            <div style="text-align: center; color: #333; font-size: 4rem; font-family: var(--font-serif);">
+                ☯
+            </div>
+            <div class="verse-text">
+                <h3>The Third Eye (Inspect)</h3>
+                <p>
+                    See clearly what is hidden.
+                    The built-in Inspection UI reveals the true nature of every Request and Response.
+                    Awareness brings enlightenment (and debugging).
+                </p>
+            </div>
+        </section>
+
+        <div class="vertical-line"></div>
+
+        <section style="text-align: center; padding: 100px 0;">
+            <p
+                style="font-family: var(--font-mono); color: var(--text-muted); font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase;">
+                Join 10,000 Monks in the Cloud
+            </p>
+            <h2 style="font-size: 3rem; margin: 20px 0;">Return to Source</h2>
+            <button class="btn-ghost" onclick="window.location.href='https://github.com/localsvn'">View Source on
+                GitHub</button>
+        </section>
+
+    </div>
+</body>
+
+</html>

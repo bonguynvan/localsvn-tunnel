@@ -1,0 +1,149 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { useTranslations, languages } from '../../i18n/ui';
+
+export function getStaticPaths() {
+  return Object.keys(languages).map((lang) => ({ params: { lang } }));
+}
+
+const { lang } = Astro.params;
+const t = useTranslations(lang as any);
+
+// Content mapping for different languages
+const docs = {
+    en: {
+        intro_section: "SECTION 1 • OVERVIEW",
+        intro_p: "LocalSVN is a comprehensive Edge Engine. It enables you to tunnel local services to the internet via high-performance QUIC connections, managed effectively through an Industrial Bento Dashboard.",
+        arch_title: "Architecture",
+        arch_p: "LocalSVN operates on a Client-Server model. The 'Core' (Client) connects to a 'Gateway' (Server). Unlike other tools, LocalSVN allows you to self-host the Gateway easily.",
+        node_title: "1. The Edge Node (Client)",
+        node_p: "A single binary (`localsvn.exe`) that runs on your machine. It handles the tunnel connection and serves the Admin Dashboard on port 3001.",
+        plane_title: "2. The Gateway (Server)",
+        plane_p: "A lightweight relays server (FRPS) that you can deploy on any VPS. We provide a 'Zero-Cost' strategy to host this mainly for free using cloud credits.",
+        proto_title: "3. Real-Time Metrics",
+        proto_p: "The connection is monitored in real-time. Traffic stats (Tx/Rx) are visualized instantly on your local dashboard.",
+        install_title: "Installation",
+        install_desc: "No dependency hell. Just a single binary.",
+        quick_start_title: "Quick Start",
+        step1: "1. Download `localsvn.exe` and place it in your project folder.",
+        step2: "2. Run the command to expose your local port (e.g., 8080):",
+        step3: "3. Open `http://localhost:3001` to view your Dashboard.",
+        config_title: "Deployment",
+        config_p: "Want your own domain? Read our `DEPLOY_GUIDE.md` to set up a Gateway on AWS or FPT Cloud for free."
+    },
+    vi: {
+        intro_section: "PHẦN 1 • NGUỒN CỘI",
+        intro_p: "LocalSVN là một công cụ tạo đường hầm (tunnel) lập trình được hiệu suất cao. Nó đưa các dịch vụ cục bộ của bạn ra internet công cộng thông qua các đường hầm bảo mật, mã hóa, cho phép bạn phát triển trong tĩnh lặng (Local) khi chia sẻ với thế giới (Global).",
+        arch_title: "Kiến Trúc",
+        arch_p: "Thiết kế của LocalSVN tuân theo nguyên lý Vô Vi (Hành động không gắng gượng). Nó tận dụng các giao thức hiện đại để đảm bảo dữ liệu tuôn chảy không vật cản.",
+        node_title: "1. Nút Cạnh Biên (Client)",
+        node_p: "Một tệp thực thi nhẹ chạy trên máy của bạn. Nó khởi tạo kết nối, đảm bảo rằng tường lửa cục bộ của bạn không bị ảnh hưởng. Không cần mở cổng; kết nối tuôn trào ra ngoài như một dòng sông.",
+        plane_title: "2. Control Plane (Gateway)",
+        plane_p: "Một mạng lưới các relay phân phối toàn cầu. Chúng chấp nhận lưu lượng từ internet công cộng và định tuyến qua các đường hầm QUIC đã thiết lập tới Nút Cạnh Biên của bạn.",
+        proto_title: "3. Giao Thức (QUIC/UDP)",
+        proto_p: "Không giống như TCP, dừng lại khi mất một gói tin (Head-of-Line Blocking), QUIC cho phép các luồng độc lập. Nếu một giọt nước dừng lại, dòng sông vẫn tiếp tục chảy. Vận hành bởi engine SnailProxy.",
+        install_title: "Cài Đặt",
+        install_desc: "Triệu hồi tiện ích nhị phân thông qua quản lý gói.",
+        quick_start_title: "Khởi Đầu Nhanh",
+        step1: "1. Tĩnh tâm tại cổng cục bộ của bạn (ví dụ: React chạy cổng 3000).",
+        step2: "2. Mở cổng thông qua server SnailProxy.",
+        step3: "3. Kết nối cổng cục bộ với cổng server đã thiết lập.",
+        config_title: "Cấu Hình",
+        config_p: "Để lưu giữ các thiết lập, hãy tạo bản thảo cấu hình."
+    }
+};
+
+const d: any = docs[lang as keyof typeof docs] || docs.en;
+---
+
+<Layout title={t('nav.scriptures')} lang={lang}>
+    <div style="display: flex; min-height: 100vh; padding-top: 80px;">
+        <aside style="width: 250px; position: sticky; top: 80px; height: calc(100vh - 80px); padding: 40px 30px; border-right: 1px solid var(--border-subtle); background: var(--bg-core); overflow-y: auto;">
+            <div style="margin-bottom: 40px; font-weight: 600; font-family: var(--font-serif); font-style: italic;">The Scriptures</div>
+            
+            <div class="nav-category">Overview</div>
+            <a href="#introduction" class="nav-link">Introduction</a>
+            <a href="#architecture" class="nav-link">Architecture</a>
+            
+            <div style="height: 24px;"></div>
+
+            <div class="nav-category">Getting Started</div>
+            <a href="#installation" class="nav-link">Installation</a>
+            <a href="#quick-start" class="nav-link">Quick Start</a>
+        </aside>
+
+        <main class="animate-fade-up" style="flex: 1; max-width: 800px; padding: 60px 80px;">
+            <section id="introduction">
+                <div style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 12px; font-family: var(--font-mono);">{d.intro_section}</div>
+                <h1>{t('nav.scriptures')}</h1>
+                <p style="font-size: 1.1rem; color: var(--text-secondary); line-height: 1.8; margin-top: 20px; font-family: var(--font-serif);">
+                    {d.intro_p}
+                </p>
+            </section>
+
+            <hr style="border: none; border-bottom: 1px solid var(--border-subtle); margin: 60px 0;" />
+
+            <section id="architecture">
+                <h1>{d.arch_title}</h1>
+                <p style="font-size: 1.1rem; color: var(--text-secondary); line-height: 1.8; margin-top: 20px; font-family: var(--font-serif);">
+                    {d.arch_p}
+                </p>
+
+                <h3 style="margin-top: 40px;">{d.node_title}</h3>
+                <p style="font-family: var(--font-serif); color: var(--text-secondary);">{d.node_p}</p>
+
+                <h3 style="margin-top: 30px;">{d.plane_title}</h3>
+                <p style="font-family: var(--font-serif); color: var(--text-secondary);">{d.plane_p}</p>
+
+                <h3 style="margin-top: 30px;">{d.proto_title}</h3>
+                <p style="font-family: var(--font-serif); color: var(--text-secondary);">{d.proto_p}</p>
+            </section>
+
+            <hr style="border: none; border-bottom: 1px solid var(--border-subtle); margin: 60px 0;" />
+
+            <section id="installation">
+                <h1>{d.install_title}</h1>
+                <p style="margin-bottom: 20px; font-family: var(--font-serif);">{d.install_desc}</p>
+
+                <div class="code-block" style="display: block;">
+                    <span style="color: #666;"># Install via NPM</span><br>
+                    <span class="token-cmd">npm install -g localsvn</span>
+                </div>
+            </section>
+
+            <hr style="border: none; border-bottom: 1px solid var(--border-subtle); margin: 60px 0;" />
+
+            <section id="quick-start">
+                <h1>{d.quick_start_title}</h1>
+                <p style="margin-bottom: 20px; font-family: var(--font-serif);">{d.step1}</p>
+                <div class="code-block" style="display: block;">
+                    <span class="token-cmd">npm run dev</span> <span style="color: #666;"># App running on :8080</span>
+                </div>
+
+                <p style="margin-bottom: 20px; margin-top: 30px; font-family: var(--font-serif);">{d.step2}</p>
+                <div class="code-block" style="display: block;">
+                    <span class="token-cmd">localsvn 8080</span>
+                </div>
+
+                <p style="margin-bottom: 20px; margin-top: 30px; font-family: var(--font-serif);">{d.step3}</p>
+                <div class="code-block" style="display: block;">
+                    <span class="token-cmd">http://localhost:3001</span>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <style>
+        .nav-category {
+            font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase;
+            letter-spacing: 0.05em; margin-bottom: 12px; font-weight: 500; font-family: var(--font-mono);
+        }
+        .nav-link {
+            display: block; color: var(--text-secondary); text-decoration: none;
+            font-size: 0.9rem; margin-bottom: 8px; padding: 4px 0; transition: color 0.2s; font-family: var(--font-serif);
+        }
+        .nav-link:hover { color: var(--text-primary); }
+        h1, h3 { font-family: var(--font-serif); font-style: italic; font-weight: 400; }
+        p { margin-top: 15px; line-height: 1.6; }
+    </style>
+</Layout>

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pricing | LocalSVN</title>
+    <link rel="stylesheet" href="cyber.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .pricing-card {
+            padding: 40px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            background: var(--bg-hover);
+            transition: transform 0.3s ease;
+        }
+
+        .pricing-card.popular {
+            background: linear-gradient(145deg, rgba(139, 92, 246, 0.05), rgba(6, 182, 212, 0.05));
+            border-color: var(--accent-purple);
+            box-shadow: 0 0 30px rgba(139, 92, 246, 0.1);
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .price {
+            font-size: 3rem;
+            font-weight: 700;
+            margin: 20px 0 10px;
+            color: var(--text-primary);
+        }
+
+        .period {
+            font-size: 1rem;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        .features {
+            list-style: none;
+            padding: 0;
+            margin: 30px 0;
+            flex: 1;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .check {
+            color: var(--accent-green);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="bg-grid" style="position: absolute; inset: 0; z-index: -1;"></div>
+
+    <nav class="glass-panel"
+        style="position: fixed; top: 20px; left: 50%; transform: translateX(-50%); width: 90%; max-width: 1200px; padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; z-index: 50;">
+        <a href="index.html"
+            style="font-weight: 700; font-size: 1.2rem; display: flex; align-items: center; gap: 10px; color: var(--text-primary); text-decoration: none;">
+            <i data-lucide="zap" style="color: var(--accent-purple);"></i> LocalSVN
+        </a>
+        <div style="display: flex; gap: 30px; font-size: 0.9rem; font-weight: 500;">
+            <a href="docs.html" style="color: var(--text-secondary); text-decoration: none;">Documentation</a>
+            <a href="pricing.html" style="color: var(--text-primary); text-decoration: none;">Pricing</a>
+        </div>
+        <div style="display: flex; gap: 15px;">
+            <a href="dashboard.html" class="btn-ghost" style="padding: 8px 16px;">Login</a>
+        </div>
+    </nav>
+
+    <main style="max-width: 1200px; margin: 120px auto 60px; padding: 0 20px;">
+        <div style="text-align: center; max-width: 600px; margin: 0 auto;">
+            <h1 style="font-size: 3rem; margin-bottom: 20px;">Fair Pricing for <span class="text-gradient">Every
+                    Dev</span></h1>
+            <p style="color: var(--text-secondary); font-size: 1.1rem;">
+                Stop paying for restricted bandwidth. Choose the plan that fits your workflow.
+            </p>
+        </div>
+
+        <div class="pricing-grid">
+            <!-- Free Tier -->
+            <div class="pricing-card">
+                <h3 style="font-size: 1.2rem; margin: 0; color: var(--text-primary);">Hacker</h3>
+                <div class="price">$0<span class="period">/mo</span></div>
+                <p style="color: var(--text-muted);">For hobbyists and quick demos.</p>
+                <ul class="features">
+                    <li class="feature-item"><i data-lucide="check" class="check" size="16"></i> 1 Active Tunnel</li>
+                    <li class="feature-item"><i data-lucide="check" class="check" size="16"></i> Random Subdomains</li>
+                    <li class="feature-item"><i data-lucide="check" class="check" size="16"></i> HTTP/HTTPS</li>
+                    <li class="feature-item"><i data-lucide="check" class="check" size="16"></i> Basic Inspect UI</li>
+                </ul>
+                <button class="btn-ghost" style="width: 100%;">Get Started</button>
+            </div>
+
+            <!-- Pro Tier -->
+            <div class="pricing-card popular">
+                <div
+                    style="position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: var(--accent-purple); color: white; padding: 4px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 700;">
+                    MOST POPULAR</div>
+                <h3 style="font-size: 1.2rem; margin: 0; color: var(--accent-purple);">Developer Pro</h3>
+                <div class="price">$3<span class="period">/mo</span></div>
+                <p style="color: var(--text-muted);">The complete "Ngrok Killer" suite.</p>
+                <ul class="features">
+                    <li class="feature-item"><i data-lucide="check" class="check" size="16"></i> <b>Unlimited</b>
+                        Tunnels</li>
+                    <li class="feature-item"><i data-lucide="check" class="check" size="16"></i> <b>Custom</b>
+                        Subdomains</li>
+                    <li class="feature-item"><i data-lucide="check" class="check" size="16"></i> <b>AI Debugging</b> &
+                        Diagnostics</li>
+                    <li class="feature-item"><i data-lucide="check" class="check" size="16"></i> WebSocket Fallback
+                        (WSS)</li>
+                    <li class="feature-item"><i data-lucide="check" class="check" size="16"></i> Anti-Phishing Shield
+                    </li>
+                </ul>
+                <button class="btn-primary" style="width: 100%;">Upgrade Now</button>
+            </div>
+
+            <!-- Team Tier -->
+            <div class="pricing-card">
+                <h3 style="font-size: 1.2rem; margin: 0; color: var(--text-primary);">Team</h3>
+                <div class="price">$99<span class="period">/mo</span></div>
+                <p style="color: var(--text-muted);">For engineering teams & agencies.</p>
+                <ul class="features">
+                    <li class="feature-item"><i data-lucide="check" class="check" size="16"></i> Centralized Admin
+                        Dashboard</li>
+                    <li class="feature-item"><i data-lucide="check" class="check" size="16"></i> SSO / SAML Login</li>
+                    <li class="feature-item"><i data-lucide="check" class="check" size="16"></i> Dedicated IP Addresses
+                    </li>
+                    <li class="feature-item"><i data-lucide="check" class="check" size="16"></i> Contract & SLA</li>
+                </ul>
+                <button class="btn-ghost" style="width: 100%;">Contact Sales</button>
+            </div>
+        </div>
+    </main>
+
+    <footer style="text-align: center; color: var(--text-muted); padding: 40px;">
+        <p>&copy; 2026 LocalSVN Edge Technologies</p>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>

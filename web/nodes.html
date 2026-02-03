@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nodes | LocalSVN</title>
+    <link rel="stylesheet" href="cyber.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .node-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .node-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px;
+            background: var(--bg-hover);
+            border: 1px solid var(--border-subtle);
+            border-radius: 8px;
+            transition: all 0.2s;
+        }
+
+        .node-item:hover {
+            border-color: var(--accent-cyan);
+            background: rgba(6, 182, 212, 0.05);
+        }
+
+        .node-info {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 8px;
+        }
+
+        .status-online {
+            background: var(--accent-green);
+            box-shadow: 0 0 10px var(--accent-green);
+        }
+
+        .status-offline {
+            background: var(--text-muted);
+        }
+    </style>
+</head>
+
+<body>
+    <div style="display: flex; min-height: 100vh;">
+        <!-- Sidebar -->
+        <aside
+            style="width: 260px; background: var(--bg-core); border-right: 1px solid var(--border-subtle); padding: 30px; display: flex; flex-direction: column;">
+            <a href="index.html"
+                style="font-weight: 700; font-size: 1.1rem; display: flex; align-items: center; gap: 10px; color: var(--text-primary); text-decoration: none; margin-bottom: 40px;">
+                <i data-lucide="zap" style="color: var(--accent-purple);"></i> LOCAL_SVN
+            </a>
+
+            <nav style="display: flex; flex-direction: column; gap: 5px;">
+                <a href="dashboard.html" class="btn-ghost"
+                    style="border: none; text-align: left; padding: 10px; display: flex; gap: 10px;">
+                    <i data-lucide="layout-dashboard" size="18"></i> Overview
+                </a>
+                <a href="nodes.html" class="btn-ghost"
+                    style="border: none; text-align: left; padding: 10px; display: flex; gap: 10px; background: rgba(255,255,255,0.05); color: var(--text-primary);">
+                    <i data-lucide="server" size="18"></i> Active Nodes
+                </a>
+                <a href="networking.html" class="btn-ghost"
+                    style="border: none; text-align: left; padding: 10px; display: flex; gap: 10px;">
+                    <i data-lucide="network" size="18"></i> Tunnels
+                </a>
+                <a href="#" class="btn-ghost"
+                    style="border: none; text-align: left; padding: 10px; display: flex; gap: 10px;">
+                    <i data-lucide="settings" size="18"></i> Settings
+                </a>
+            </nav>
+        </aside>
+
+        <main style="flex: 1; padding: 40px;">
+            <div class="page-header">
+                <div>
+                    <h1 style="font-size: 1.8rem; margin: 0;">Connected Assets</h1>
+                    <p style="color: var(--text-muted); margin-top: 5px;">Manage your physical and virtual edge devices.
+                    </p>
+                </div>
+                <button class="btn-primary flex items-center gap-2">
+                    <i data-lucide="plus" size="16"></i> Add Node
+                </button>
+            </div>
+
+            <div class="node-list">
+                <!-- Node 1 -->
+                <div class="node-item">
+                    <div class="node-info">
+                        <div style="background: rgba(139, 92, 246, 0.1); padding: 12px; border-radius: 8px;">
+                            <i data-lucide="laptop" style="color: var(--accent-purple);"></i>
+                        </div>
+                        <div>
+                            <div style="font-weight: 600;">Dev_MacBook_Pro</div>
+                            <div
+                                style="font-size: 0.85rem; color: var(--text-secondary); font-family: var(--font-mono);">
+                                ID: mac-m1-001 • v2.0.1</div>
+                        </div>
+                    </div>
+                    <div>
+                        <span class="status-dot status-online"></span>
+                        <span style="font-size: 0.85rem; color: var(--text-secondary);">Online (4ms)</span>
+                    </div>
+                    <button class="btn-ghost" style="padding: 8px;"><i data-lucide="more-horizontal"
+                            size="16"></i></button>
+                </div>
+
+                <!-- Node 2 -->
+                <div class="node-item">
+                    <div class="node-info">
+                        <div style="background: rgba(6, 182, 212, 0.1); padding: 12px; border-radius: 8px;">
+                            <i data-lucide="hard-drive" style="color: var(--accent-cyan);"></i>
+                        </div>
+                        <div>
+                            <div style="font-weight: 600;">Ubuntu_Home_Server</div>
+                            <div
+                                style="font-size: 0.85rem; color: var(--text-secondary); font-family: var(--font-mono);">
+                                ID: linux-svr-09 • v1.9.8</div>
+                        </div>
+                    </div>
+                    <div>
+                        <span class="status-dot status-online"></span>
+                        <span style="font-size: 0.85rem; color: var(--text-secondary);">Online (12ms)</span>
+                    </div>
+                    <button class="btn-ghost" style="padding: 8px;"><i data-lucide="more-horizontal"
+                            size="16"></i></button>
+                </div>
+
+                <!-- Node 3 -->
+                <div class="node-item" style="opacity: 0.6;">
+                    <div class="node-info">
+                        <div style="background: rgba(255,255,255,0.05); padding: 12px; border-radius: 8px;">
+                            <i data-lucide="monitor" style="color: var(--text-muted);"></i>
+                        </div>
+                        <div>
+                            <div style="font-weight: 600;">Windows_Gaming_Rig</div>
+                            <div
+                                style="font-size: 0.85rem; color: var(--text-secondary); font-family: var(--font-mono);">
+                                ID: win-x64-992</div>
+                        </div>
+                    </div>
+                    <div>
+                        <span class="status-dot status-offline"></span>
+                        <span style="font-size: 0.85rem; color: var(--text-muted);">Offline</span>
+                    </div>
+                    <button class="btn-ghost" style="padding: 8px;"><i data-lucide="trash-2" size="16"></i></button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,46 @@
+# General
+*.exe
+*.dll
+*.so
+*.dylib
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Binaries
+localsvn.exe
+core/localsvn-core
+
+# Core (Go)
+core/server/dist/
+core/vendor/
+
+# Dashboard (Next.js)
+dashboard/node_modules/
+dashboard/.next/
+dashboard/out/
+dashboard/build/
+dashboard/.env*.local
+dashboard/.vercel/
+dashboard/*.tsbuildinfo
+
+# Web (Marketing Site)
+web/node_modules/
+web/.next/
+web/out/
+web/.env*.local
+
+# SnailProxy (Legacy/Reference)
+snailproxy/**/node_modules/
+snailproxy/**/dist/
+
+# Archive
+_archive/
+
+/.idea
+/goproxy
+/go.sum
+
+.agent/

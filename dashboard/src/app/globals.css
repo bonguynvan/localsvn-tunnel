@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+@theme {
+    --color-zinc-950: #09090b;
+    --color-zinc-900: #18191b;
+    --color-zinc-800: #27272a;
+    --color-zinc-700: #3f3f46;
+    --color-zinc-100: #f4f4f5;
+    --color-lime-400: #a3e635;
+    /* Neon accent */
+}
+
+/* Custom Utilities for Bento UI */
+@layer utilities {
+    .bento-border {
+        @apply border border-zinc-800;
+    }
+
+    .bento-card {
+        @apply bg-zinc-900 border border-zinc-800 p-5;
+    }
+
+    .text-glow {
+        text-shadow: 0 0 10px rgba(163, 230, 53, 0.5);
+    }
+}
+
+body {
+    background-color: var(--color-zinc-950);
+    color: var(--color-zinc-100);
+}

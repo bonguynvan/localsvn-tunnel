@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Networking | LocalSVN</title>
+    <link rel="stylesheet" href="cyber.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        .table-container {
+            background: var(--bg-hover);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            text-align: left;
+            padding: 15px 20px;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        td {
+            padding: 20px;
+            border-bottom: 1px solid var(--border-subtle);
+            color: var(--text-primary);
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            font-family: var(--font-mono);
+        }
+
+        .tag-http {
+            background: rgba(6, 182, 212, 0.1);
+            color: var(--accent-cyan);
+            border: 1px solid rgba(6, 182, 212, 0.2);
+        }
+
+        .tag-tcp {
+            background: rgba(139, 92, 246, 0.1);
+            color: var(--accent-purple);
+            border: 1px solid rgba(139, 92, 246, 0.2);
+        }
+    </style>
+</head>
+
+<body>
+    <div style="display: flex; min-height: 100vh;">
+        <!-- Sidebar and Layout similar to Nodes page -->
+        <aside
+            style="width: 260px; background: var(--bg-core); border-right: 1px solid var(--border-subtle); padding: 30px; display: flex; flex-direction: column;">
+            <a href="index.html"
+                style="font-weight: 700; font-size: 1.1rem; display: flex; align-items: center; gap: 10px; color: var(--text-primary); text-decoration: none; margin-bottom: 40px;">
+                <i data-lucide="zap" style="color: var(--accent-purple);"></i> LOCAL_SVN
+            </a>
+            <nav style="display: flex; flex-direction: column; gap: 5px;">
+                <a href="dashboard.html" class="btn-ghost"
+                    style="border: none; text-align: left; padding: 10px; display: flex; gap: 10px;">
+                    <i data-lucide="layout-dashboard" size="18"></i> Overview
+                </a>
+                <a href="nodes.html" class="btn-ghost"
+                    style="border: none; text-align: left; padding: 10px; display: flex; gap: 10px;">
+                    <i data-lucide="server" size="18"></i> Active Nodes
+                </a>
+                <a href="networking.html" class="btn-ghost"
+                    style="border: none; text-align: left; padding: 10px; display: flex; gap: 10px; background: rgba(255,255,255,0.05); color: var(--text-primary);">
+                    <i data-lucide="network" size="18"></i> Tunnels
+                </a>
+            </nav>
+        </aside>
+
+        <main style="flex: 1; padding: 40px;">
+            <div style="margin-bottom: 30px; display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <h1 style="font-size: 1.8rem; margin: 0;">Tunnel Configuration</h1>
+                    <p style="color: var(--text-muted); margin-top: 5px;">View and manage active ingress points.</p>
+                </div>
+                <button class="btn-primary flex items-center gap-2">
+                    <i data-lucide="plus-circle" size="16"></i> New Tunnel
+                </button>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Status</th>
+                            <th>Name / ID</th>
+                            <th>Protocol</th>
+                            <th>Public URL</th>
+                            <th>Local Address</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span style="color: var(--accent-green); font-size: 1.2rem;">●</span></td>
+                            <td class="font-mono">dev-api-01</td>
+                            <td><span class="tag tag-http">HTTPS</span></td>
+                            <td class="font-mono" style="color: var(--accent-cyan);">https://dev-api-01.localsvn.com
+                            </td>
+                            <td class="font-mono">localhost:8080</td>
+                            <td>
+                                <button class="btn-ghost" style="padding: 6px 12px; font-size: 0.8rem;">Inspect</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span style="color: var(--accent-green); font-size: 1.2rem;">●</span></td>
+                            <td class="font-mono">db-tunnel-x</td>
+                            <td><span class="tag tag-tcp">TCP</span></td>
+                            <td class="font-mono" style="color: var(--accent-purple);">tcp://localsvn.com:1433</td>
+                            <td class="font-mono">localhost:1433</td>
+                            <td>
+                                <button class="btn-ghost" style="padding: 6px 12px; font-size: 0.8rem;">Config</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span style="color: var(--text-muted); font-size: 1.2rem;">○</span></td>
+                            <td class="font-mono text-muted">legacy-app-old</td>
+                            <td><span class="tag" style="border: 1px solid #444; color: #888;">HTTP</span></td>
+                            <td class="font-mono text-muted">---</td>
+                            <td class="font-mono text-muted">localhost:3000</td>
+                            <td>
+                                <button class="btn-ghost"
+                                    style="padding: 6px 12px; font-size: 0.8rem; color: var(--accent-red);">Remove</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>

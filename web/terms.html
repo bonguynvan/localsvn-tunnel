@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terms & Legal | LocalSVN</title>
+    <link rel="stylesheet" href="cyber.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        .legal-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        .legal-section {
+            margin-bottom: 40px;
+        }
+
+        .legal-section h2 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--text-primary);
+            border-bottom: 1px solid var(--border-subtle);
+            padding-bottom: 10px;
+        }
+
+        .legal-section p,
+        .legal-section li {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        .alert-box {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid var(--accent-red);
+            padding: 20px;
+            border-radius: 8px;
+            color: #FECACA;
+            margin-bottom: 40px;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="glass-panel"
+        style="position: sticky; top: 0; background: var(--bg-core); border-bottom: 1px solid var(--border-subtle); padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; z-index: 50;">
+        <a href="index.html"
+            style="font-weight: 700; font-size: 1.2rem; display: flex; align-items: center; gap: 10px; color: var(--text-primary); text-decoration: none;">
+            <i data-lucide="shield-alert" style="color: var(--accent-red);"></i> LocalSVN_Legal
+        </a>
+        <a href="index.html" class="btn-ghost" style="padding: 8px 16px;">Back to Home</a>
+    </nav>
+
+    <main class="legal-container">
+        <h1 style="font-size: 2.5rem; margin-bottom: 10px;">Terms of Service</h1>
+        <p style="color: var(--text-muted); margin-bottom: 40px;">Last updated: February 02, 2026</p>
+
+        <div class="alert-box">
+            <h3 style="margin-top: 0; display: flex; align-items: center; gap: 10px; color: var(--accent-red);">
+                <i data-lucide="alert-triangle"></i> Important Disclaimer
+            </h3>
+            <p style="margin-bottom: 0;">
+                By using LocalSVN, you agree that you are solely responsible for all content transmitted through our
+                tunnels. LocalSVN acts strictly as a neutral data conduit.
+            </p>
+        </div>
+
+        <div class="legal-section">
+            <h2>1. Intermediary Status</h2>
+            <p>
+                LocalSVN operates as a technical intermediary. We do not inspect, modify, or endorse the raw data
+                streams passing through our infrastructure initiated by users, except where automated security scanning
+                (Anti-Phishing Shield) is applied.
+            </p>
+        </div>
+
+        <div class="legal-section">
+            <h2>2. Acceptable Use Policy</h2>
+            <p>You agree NOT to use the Service for:</p>
+            <ul style="padding-left: 20px;">
+                <li>Hosting phishing sites or deceptive schemes.</li>
+                <li>Distributing malware, viruses, or harmful code.</li>
+                <li>Violating intellectual property rights.</li>
+                <li>Conducting unauthorized network scanning or attacks.</li>
+            </ul>
+        </div>
+
+        <div class="legal-section">
+            <h2>3. Service Termination</h2>
+            <p>
+                We reserve the right to terminate access to any user or IP address found to be in violation of these
+                terms immediately and without notice.
+            </p>
+        </div>
+    </main>
+
+    <footer
+        style="text-align: center; padding: 40px; color: var(--text-muted); border-top: 1px solid var(--border-subtle);">
+        <p>LocalSVN Legal Compliance Team</p>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>

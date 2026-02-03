@@ -1,0 +1,126 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { useTranslations, languages } from '../../i18n/ui';
+
+export function getStaticPaths() {
+  return Object.keys(languages).map((lang) => ({ params: { lang } }));
+}
+
+const { lang } = Astro.params;
+const t = useTranslations(lang as any);
+---
+
+<Layout title={t('hero.title') + ' ' + t('hero.subtitle')} lang={lang}>
+	<style>
+		.layout { max-width: 900px; margin: 0 auto; padding: 0 40px; }
+        
+        .hero {
+            height: 90vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+        }
+
+        .mantra {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+            display: flex; align-items: center; gap: 15px;
+        }
+        .mantra::before, .mantra::after { content: ""; width: 30px; height: 1px; background: var(--border-subtle); display: block; }
+
+        .vertical-line {
+            width: 1px; height: 100px;
+            background: linear-gradient(to bottom, transparent, #333, transparent);
+            margin: 0 auto;
+        }
+
+        .verse-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            margin: 100px 0;
+            align-items: center;
+        }
+		
+        .big-yinyang {
+             width: 100px; height: 100px;
+             animation: spin 8s linear infinite;
+        }
+
+        /* Enso Circle (CSS Art) */
+        .enso {
+            width: 200px; height: 200px;
+            border: 2px solid transparent;
+            border-radius: 54% 46% 42% 58% / 58% 58% 42% 42%;
+            border-top-color: #333;
+            border-right-color: #333;
+            border-bottom-color: #333;
+            transform: rotate(-45deg);
+            margin: 0 auto;
+            opacity: 0.5;
+        }
+	</style>
+
+    <div class="layout">
+        <section class="hero">
+            <div class="enso" style="position: absolute; top: 35%; left: 50%; transform: translate(-50%, -50%) rotate(10deg); width: 300px; height: 300px; opacity: 0.05;"></div>
+            
+            <div class="mantra">{t('hero.mantra')}</div>
+            <h1>
+                {t('hero.title')} <br>
+                <i style="color: #666">{t('hero.subtitle')}</i>
+            </h1>
+            <p style="font-family: var(--font-serif); font-size: 1.3rem; color: var(--text-secondary); max-width: 500px; margin: 30px auto 50px;">
+                {t('hero.desc')}
+            </p>
+
+            <div style="display: flex; gap: 20px; align-items: center;">
+                <a href={`/${lang}/docs`} class="btn-primary">{t('hero.cta')}</a>
+            </div>
+            
+            <div class="code-block" style="margin-top: 40px; border: none; background: transparent; font-family: var(--font-serif); font-style: italic; color: #555;">
+                npm install -g localsvn
+            </div>
+        </section>
+
+        <div class="vertical-line"></div>
+
+        <section class="verse-grid">
+            <div class="verse-text">
+                <h3>{t('verse1.title')}</h3>
+                <p style="font-size: 1rem; color: var(--text-secondary); font-family: var(--font-serif); line-height: 1.8;">
+                    {t('verse1.desc')}
+                </p>
+            </div>
+            <div style="text-align: center;">
+                <div class="yinyang big-yinyang"></div>
+            </div>
+        </section>
+
+        <section class="verse-grid">
+            <div style="text-align: center; color: #333; font-size: 4rem; font-family: var(--font-serif);">
+                ☯
+            </div>
+            <div class="verse-text">
+                <h3>{t('verse2.title')}</h3>
+                <p style="font-size: 1rem; color: var(--text-secondary); font-family: var(--font-serif); line-height: 1.8;">
+                    {t('verse2.desc')}
+                </p>
+            </div>
+        </section>
+        
+        <div class="vertical-line"></div>
+
+        <section style="text-align: center; padding: 100px 0;">
+            <h2 style="font-size: 3rem; margin: 20px 0;">{t('footer.return')}</h2>
+            <a href="https://github.com/localsvn" class="btn-ghost" style="display: inline-block;">{t('footer.source')}</a>
+        </section>
+    </div>
+</Layout>

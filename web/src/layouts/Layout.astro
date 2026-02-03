@@ -1,0 +1,31 @@
+---
+import '../styles/cyber.css';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+	title: string;
+    lang?: string;
+}
+
+const { title, lang = 'en' } = Astro.props;
+---
+
+<!doctype html>
+<html lang={lang}>
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="description" content="LocalSVN - The Tao of Localhost" />
+		<meta name="viewport" content="width=device-width" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400&family=JetBrains+Mono:wght@300&display=swap" rel="stylesheet">
+		<meta name="generator" content={Astro.generator} />
+		<title>{title} | LocalSVN</title>
+	</head>
+	<body>
+		<div class="bg-grain"></div>
+		<Navbar lang={lang} />
+		<slot />
+		<Footer />
+	</body>
+</html>

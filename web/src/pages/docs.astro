@@ -1,0 +1,160 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Scriptures">
+    <div style="display: flex; min-height: 100vh; padding-top: 80px;">
+        <aside style="width: 250px; position: sticky; top: 80px; height: calc(100vh - 80px); padding: 40px 30px; border-right: 1px solid var(--border-subtle); background: var(--bg-core); overflow-y: auto;">
+            <div style="margin-bottom: 40px; font-weight: 600;">The Scripts</div>
+            
+            <div class="nav-category">Overview</div>
+            <a href="#introduction" class="nav-link">Introduction</a>
+            <a href="#architecture" class="nav-link">Architecture</a>
+            
+            <div style="height: 24px;"></div>
+
+            <div class="nav-category">Getting Started</div>
+            <a href="#installation" class="nav-link">Installation</a>
+            <a href="#quick-start" class="nav-link">Quick Start</a>
+            
+            <div style="height: 24px;"></div>
+
+            <div class="nav-category">Core</div>
+            <a href="#tunnels" class="nav-link">Tunnels</a>
+            <a href="#configuration" class="nav-link">Configuration</a>
+        </aside>
+
+        <main class="animate-fade-up" style="flex: 1; max-width: 800px; padding: 60px 80px;">
+            <section id="introduction">
+                <div style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 12px; font-family: var(--font-mono);">SECTION 1 • ORIGIN</div>
+                <h1>Introduction</h1>
+                <p style="font-size: 1.1rem; color: var(--text-secondary); line-height: 1.8; margin-top: 20px;">
+                    LocalSVN is a high-performance programmable tunneling primitive. It exposes your local services to the public internet through secure, encrypted tunnels, allowing you to develop in peace (Local) while sharing with the world (Global).
+                </p>
+            </section>
+
+            <hr style="border: none; border-bottom: 1px solid var(--border-subtle); margin: 60px 0;" />
+
+            <section id="architecture">
+                <h1>Architecture</h1>
+                <p style="font-size: 1.1rem; color: var(--text-secondary); line-height: 1.8; margin-top: 20px;">
+                    The design of LocalSVN follows the principle of <i>Wu Wei</i> (Effortless Action). It leverages modern protocols to ensure data flows without resistance.
+                </p>
+
+                <h3 style="margin-top: 40px;">1. The Edge Nodes (Client)</h3>
+                <p>
+                    A lightweight binary running on your machine. It initiates the connection, ensuring that your local firewall remains untouched. No ports need opening; the connection flows outward like a river.
+                </p>
+
+                <h3 style="margin-top: 30px;">2. The Control Plane (Gateway)</h3>
+                <p>
+                    A globally distributed network of relays. They accept traffic from the public internet and route it down the established QUIC tunnels to your Edge Node.
+                </p>
+
+                <h3 style="margin-top: 30px;">3. The Protocol (QUIC/UDP)</h3>
+                <p>
+                    Unlike TCP, which stops for every lost packet (Head-of-Line Blocking), QUIC allows independent streams. If one drop of water stops, the river continues to flow. This ensures near-native latency even on unstable networks (4G/LTE/Coffee Shop WiFi).
+                </p>
+            </section>
+
+            <hr style="border: none; border-bottom: 1px solid var(--border-subtle); margin: 60px 0;" />
+
+            <section id="installation">
+                <h1>Installation</h1>
+                <p style="margin-bottom: 20px;">Invoke the package manager to summon the binary utility.</p>
+
+                <div class="code-block" style="display: block;">
+                    <span style="color: #666;"># Install via NPM (Node.js)</span><br>
+                    <span class="token-cmd">npm install -g localsvn</span>
+                </div>
+                
+                <p style="margin-top: 20px; font-size: 0.9rem; color: var(--text-muted);">
+                    Alternative: Download the pre-compiled Go binary from our <a href="#" style="color: var(--text-secondary);">Releases Page</a>.
+                </p>
+            </section>
+
+            <hr style="border: none; border-bottom: 1px solid var(--border-subtle); margin: 60px 0;" />
+
+            <section id="quick-start">
+                <h1>Quick Start</h1>
+                <p style="margin-bottom: 20px;">1. Meditate on your local port (e.g., a React app on 3000).</p>
+                <div class="code-block" style="display: block;">
+                    <span class="token-cmd">npm run dev</span> <span style="color: #666;"># Running on localhost:3000</span>
+                </div>
+
+                <p style="margin-bottom: 20px; margin-top: 30px;">2. Open the gate to the public internet.</p>
+                <div class="code-block" style="display: block;">
+                    <span class="token-cmd">localsvn http 3000</span>
+                </div>
+
+                <p style="margin-top: 20px;">
+                    You will receive a public URL (e.g., <code>https://mindful-monk.localsvn.com</code>) which mirrors your local port.
+                </p>
+            </section>
+
+            <hr style="border: none; border-bottom: 1px solid var(--border-subtle); margin: 60px 0;" />
+
+            <section id="tunnels">
+                <h1>Tunnels</h1>
+                <p style="margin-bottom: 20px;">LocalSVN supports multiple forms of connectivity.</p>
+
+                <h3 style="margin-top: 30px;">HTTP / HTTPS</h3>
+                <p>
+                    The most common form. Usable for Websites, APIs, and Webhooks. We automatically provision SSL certificates for every tunnel.
+                </p>
+                <div class="code-block" style="display: block;">
+                    localsvn http 8080
+                </div>
+
+                <h3 style="margin-top: 30px;">TCP (Raw Streams)</h3>
+                <p>
+                    For databases (Postgres, MySQL) or game servers (Minecraft). Requires the <code>--proto=tcp</code> flag.
+                </p>
+                <div class="code-block" style="display: block;">
+                    localsvn tcp 5432
+                </div>
+            </section>
+
+            <hr style="border: none; border-bottom: 1px solid var(--border-subtle); margin: 60px 0;" />
+
+            <section id="configuration">
+                <h1>Configuration</h1>
+                <p style="margin-bottom: 20px;">
+                    For persistent settings, create a <code>localsvn.yml</code> file in your project root or home directory <code>~/.localsvn/config.yml</code>.
+                </p>
+
+                <div class="code-block" style="display: block;">
+                    <span style="color: #888;"># localsvn.yml</span><br>
+                    <span style="color: var(--text-primary);">authtoken</span>: "your-secret-token"<br>
+                    <span style="color: var(--text-primary);">region</span>: "ap-southeast"<br>
+                    <br>
+                    <span style="color: #888;"># Default Tunnels</span><br>
+                    <span style="color: var(--text-primary);">tunnels</span>:<br>
+                    &nbsp;&nbsp;<span style="color: var(--text-primary);">api</span>:<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span style="color: var(--text-primary);">addr</span>: 3000<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span style="color: var(--text-primary);">proto</span>: http<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span style="color: var(--text-primary);">subdomain</span>: "my-api"
+                </div>
+
+                <p style="margin-top: 20px;">
+                    Load the configuration with:
+                </p>
+                <div class="code-block" style="display: block;">
+                    localsvn start --all
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <style>
+        .nav-category {
+            font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase;
+            letter-spacing: 0.05em; margin-bottom: 12px; font-weight: 500;
+        }
+        .nav-link {
+            display: block; color: var(--text-secondary); text-decoration: none;
+            font-size: 0.9rem; margin-bottom: 8px; padding: 4px 0; transition: color 0.2s;
+        }
+        .nav-link:hover { color: var(--text-primary); }
+    </style>
+</Layout>

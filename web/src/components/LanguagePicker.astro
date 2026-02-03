@@ -1,0 +1,32 @@
+---
+import { languages } from '../i18n/ui';
+
+const { currentLang = 'en' } = Astro.props;
+---
+
+<div class="lang-picker">
+  {Object.entries(languages).map(([lang, label]) => (
+    <a href={`/${lang}/`} class:list={[{ active: lang === currentLang }]}>
+      {lang.toUpperCase()}
+    </a>
+  ))}
+</div>
+
+<style>
+  .lang-picker {
+    display: flex;
+    gap: 10px;
+    margin-right: 20px;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+  }
+  .lang-picker a {
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .lang-picker a:hover, .lang-picker a.active {
+    color: var(--text-primary);
+    text-decoration: underline;
+  }
+</style>
